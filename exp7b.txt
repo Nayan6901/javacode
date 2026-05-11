@@ -1,0 +1,30 @@
+<html> 
+<body> 
+<form action="LoginServlet" method="post"> 
+Username: 
+<input type="text" name="uname"><br><br> 
+Password: 
+<input type="password" name="pass"><br><br> 
+<input type="submit" value="Login"> 
+</form> 
+</body> 
+</html> 
+ 
+Servlet code: 
+import java.io.*; 
+import javax.servlet.*; 
+import javax.servlet.http.*; 
+import javax.servlet.annotation.WebServlet; 
+@WebServlet("/LoginServlet") 
+public class LoginServlet extends HttpServlet { 
+    protected void doPost(HttpServletRequest request, 
+                          HttpServletResponse response) 
+            throws ServletException, IOException { 
+        response.setContentType("text/html"); 
+        PrintWriter out = response.getWriter(); 
+        String u = request.getParameter("uname"); 
+        String p = request.getParameter("pass"); 
+        out.println("Username: " + u + "<br>"); 
+        out.println("Password: " + p); 
+    } 
+}

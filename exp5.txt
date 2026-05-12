@@ -1,0 +1,60 @@
+Palin.java
+import java.rmi.*;
+
+public interface Palin extends Remote {
+    String check(String s) throws RemoteException;
+}
+2. Implementation
+PalinImpl.java
+import java.rmi.*;
+import java.rmi.server.*;
+
+public class PalinImpl extends UnicastRemoteObject implements Palin {
+
+    PalinImpl() throws RemoteException {}
+
+    public String check(String s) {
+        String rev = new StringBuilder(s).reverse().toString();
+
+        if(s.equals(rev))
+            return "Palindrome";
+        else
+            return "Not Palindrome";
+    }
+}
+3. Server
+Server.java
+import java.rmi.*;
+import java.rmi.registry.*;
+
+public class Server {
+
+    public static void main(String args[]) throws Exception {
+
+        LocateRegistry.createRegistry(1099);
+
+        Naming.rebind("palin", new PalinImpl());
+
+        System.out.println("Server Ready");
+    }
+}
+4. Client
+Client.java
+import java.rmi.*;
+import java.util.*;
+
+public class Client {
+
+    public static void main(String args[]) throws Exception {
+
+        Palin p = (Palin) Naming.lookup("rmi://localhost/palin");
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter String/Number: ");
+
+        String s = sc.nextLine();
+
+        System.out.println(p.check(s));
+    }
+}

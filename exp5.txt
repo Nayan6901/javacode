@@ -1,60 +1,103 @@
 Palin.java
 import java.rmi.*;
 
-public interface Palin extends Remote {
-    String check(String s) throws RemoteException;
+public interface Pallin extends Remote {
+
+    public boolean pallindrome(String s) throws RemoteException;
+
 }
-2. Implementation
-PalinImpl.java
+
+
+
+2.PallinRemote.java
 import java.rmi.*;
 import java.rmi.server.*;
 
-public class PalinImpl extends UnicastRemoteObject implements Palin {
+public class PallinRemote extends UnicastRemoteObject implements Pallin {
 
-    PalinImpl() throws RemoteException {}
+    PallinRemote() throws RemoteException {
+        super();
+    }
 
-    public String check(String s) {
-        String rev = new StringBuilder(s).reverse().toString();
+    public boolean pallindrome(String s) {
 
-        if(s.equals(rev))
-            return "Palindrome";
-        else
-            return "Not Palindrome";
+        String a, b = "";
+        a = s;
+
+        int n = a.length();
+
+        for(int i = n - 1; i >= 0; i--) {
+
+            b = b + a.charAt(i);
+        }
+
+        if(a.equalsIgnoreCase(b)) {
+
+            return true;
+
+        } else {
+
+            return false;
+        }
     }
 }
-3. Server
-Server.java
-import java.rmi.*;
+3. MyServer.java
 import java.rmi.registry.*;
 
-public class Server {
+public class MyServer {
 
-    public static void main(String args[]) throws Exception {
+    public static void main(String args[]) {
 
-        LocateRegistry.createRegistry(1099);
+        try {
 
-        Naming.rebind("palin", new PalinImpl());
+            System.setProperty("java.rmi.server.hostname", "localhost");
 
-        System.out.println("Server Ready");
+            Pallin stub = new PallinRemote();
+
+            Registry registry = LocateRegistry.createRegistry(1099);
+
+            registry.rebind("PAL", stub);
+
+            System.out.println("Server Started");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
     }
 }
-4. Client
-Client.java
+4. MyClient.java
+
+import java.util.Scanner;
+
 import java.rmi.*;
-import java.util.*;
 
-public class Client {
+public class MyClient {
 
-    public static void main(String args[]) throws Exception {
+    public static void main(String args[]) {
 
-        Palin p = (Palin) Naming.lookup("rmi://localhost/palin");
+        try {
 
-        Scanner sc = new Scanner(System.in);
+            Pallin stub = (Pallin) Naming.lookup("rmi://localhost/PAL");
 
-        System.out.print("Enter String/Number: ");
+            Scanner s = new Scanner(System.in);
 
-        String s = sc.nextLine();
+            System.out.println("Enter the string you want to check:");
 
-        System.out.println(p.check(s));
+            String a = s.nextLine();
+
+            if (stub.pallindrome(a) == true) {
+
+                System.out.println("The given string is Pallindrome");
+
+            } else {
+
+                System.out.println("The given string is not Pallindrome");
+            }
+
+        } catch(Exception e) {
+
+            e.printStackTrace();
+        }
     }
 }

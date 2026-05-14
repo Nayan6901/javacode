@@ -1,72 +1,141 @@
-Html code  
-<html> 
-<body> 
-<form action="Register" method="post"> 
-Username: 
-<input type="text" name="uname"><br><br> 
-Password: 
-<input type="password" name="pass"><br><br> 
-Email: 
-<input type="text" name="email"><br><br> 
-Country: 
-<input type="text" name="country"><br><br> 
-<input type="submit" value="Register"> 
-</form> 
-</body> 
-</html> 
- 
-Servlet code: 
-import java.io.*; 
-import java.sql.*; 
-import javax.servlet.*; 
-import javax.servlet.http.*; 
-import javax.servlet.annotation.WebServlet; 
-@WebServlet("/Register") 
-public class Register extends HttpServlet { 
-    protected void doPost(HttpServletRequest request, 
-                          HttpServletResponse response) 
-            throws ServletException, IOException { 
-        response.setContentType("text/html"); 
-        PrintWriter out = response.getWriter(); 
-        String uname = request.getParameter("uname"); 
-        String pass = request.getParameter("pass"); 
-        String email = request.getParameter("email"); 
-        String country = request.getParameter("country"); 
-        try { 
-            Class.forName("com.mysql.cj.jdbc.Driver"); 
-            Connection con = DriverManager.getConnection( 
-                    "jdbc:mysql://localhost:3306/studentdb", 
-                    "root", 
-                   "root"); 
-            PreparedStatement ps = con.prepareStatement( 
-                    "insert into users values(?,?,?,?)"); 
-            ps.setString(1, uname); 
-            ps.setString(2, pass); 
-            ps.setString(3, email); 
-            ps.setString(4, country); 
-            int i = ps.executeUpdate(); 
-            if(i > 0) { 
-                out.println("Registration Successful"); 
-            } 
-            con.close(); 
-        } catch(Exception e) { 
-            out.println(e); 
-        } 
-    } 
-} 
-Sql code: 
-create database studentdb; 
-use studentdb; 
-create table users( 
-username varchar(20), 
-password varchar(20), 
-email varchar(30), 
-country varchar(20) 
-); 
-insert into users values( 
-'Ayush', 
-'1234', 
-'ayush@gmail.com', 
-'India' 
-); 
-select * from users;
+//servlet
+package com.san;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/Register")
+
+public class Exp10 extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String n = request.getParameter("userName");
+        String p = request.getParameter("password");
+        String e = request.getParameter("email");
+        String c = request.getParameter("country");
+
+        try {
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            Connection con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/students",
+                    "root",
+                    "root123");
+
+            PreparedStatement ps = con.prepareStatement(
+                    "insert into student(username,password,email,country) values(?,?,?,?)");
+
+            ps.setString(1, n);
+            ps.setString(2, p);
+            ps.setString(3, e);
+            ps.setString(4, c);
+
+            int i = ps.executeUpdate();
+
+            if (i > 0) {
+
+                out.println("You are successfully registered...");
+            }
+
+            con.close();
+
+        } catch (Exception e2) {
+
+            out.println(e2);
+        }
+
+        out.close();
+    }
+}
+
+//index.jsp
+
+<%@ page language="java"
+contentType="text/html; charset=ISO-8859-1"
+pageEncoding="ISO-8859-1"%>
+
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Registration Form</title>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form action="./Register" method="post">
+
+<table>
+
+<tr>
+<td>User Name</td>
+<td><input type="text" name="userName"></td>
+</tr>
+
+<tr>
+<td>Password</td>
+<td><input type="password" name="password"></td>
+</tr>
+
+<tr>
+<td>Email Id</td>
+<td><input type="text" name="email"></td>
+</tr>
+
+</table>
+
+<br>
+
+Country:
+
+<select name="country">
+
+<option>India</option>
+<option>UK</option>
+<option>US-East</option>
+
+</select>
+
+<br><br>
+
+<input type="submit" value="Register">
+
+</form>
+
+</body>
+</html>
+
+
+
+//db
+
+create database students;
+
+use students;
+
+create table student(
+    username varchar(50),
+    password varchar(50),
+    email varchar(100),
+    country varchar(50)
+);

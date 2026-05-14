@@ -1,39 +1,41 @@
-package javapraccode; 
-import javax.swing.*; 
-import java.awt.*; 
-import java.awt.event.KeyEvent; 
-import java.awt.event.KeyListener; 
-public class exp1 extends JFrame implements KeyListener { 
-    String str = ""; 
-    public exp1() { 
-        setTitle("Key Event Demo"); 
-        setSize(400, 300); 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
-        addKeyListener(this); 
-        setVisible(true); 
-    } 
-    @Override 
-    public void keyPressed(KeyEvent e) { 
-        str = "Key Pressed"; 
-        repaint(); 
-    } 
-    @Override 
-    public void keyReleased(KeyEvent e) { 
-        str = "Key Released"; 
-        repaint(); 
-    } 
-    @Override 
-    public void keyTyped(KeyEvent e) { 
-        char key = e.getKeyChar(); 
-        str = "Key Typed : " + key; 
-        repaint(); 
-    } 
-@Override 
-public void paint(Graphics g) { 
-super.paint(g); 
-g.drawString(str, 150, 150); 
-} 
-public static void main(String[] args) { 
-new exp1(); 
-} 
+package com.Shubham;
+
+import java.applet.Applet;
+import java.awt.Graphics;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
+/*
+<applet code="com.Shubham.KeyboardPress.class"
+width="300" height="300">
+</applet>
+*/
+
+public class KeyboardPress extends Applet implements KeyListener {
+
+    String str = "Press any key...";
+
+    public void init() {
+        addKeyListener(this);
+        requestFocus();
+    }
+
+    public void keyPressed(KeyEvent e) {
+        str = "Key Pressed";
+        repaint();
+    }
+
+    public void keyReleased(KeyEvent e) {
+        str = "Key Released";
+        repaint();
+    }
+
+    public void keyTyped(KeyEvent e) {
+        str = "Key Typed: " + e.getKeyChar();
+        repaint();
+    }
+
+    public void paint(Graphics g) {
+        g.drawString(str, 50, 50);
+    }
 }

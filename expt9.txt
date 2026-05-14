@@ -1,10 +1,49 @@
-<%@ page language="java" contentType="text/html"%> 
-<html> 
-<head> 
-<title>Simple JSP</title> 
-</head> 
-<body> 
-<h2>Hello World</h2> 
-<p>Welcome to JSP Program</p> 
-</body> 
+//index.jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<h1>Welcome to JSP</h1>
+	
+	<br>
+	
+	<%   
+		String n = request.getParameter("un"); 
+		int no = Integer.parseInt(n);
+		out.println("Number Entered is : " + no);
+		out.println("<br> <br>");
+		out.println("Cube of Number : " + no*no*no);
+	%>
+	
+</body>
+
+
+</html>
+
+
+
+//index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>AJP Exp-9</title>
+</head>
+<body>
+	<form action="index.jsp"> 
+	 	<label>Enter the number : </label>
+		<input type="text" name="un">  
+		<input type="submit" value="Submit">
+		
+		<br>
+		 
+	</form>
+</body>
 </html>

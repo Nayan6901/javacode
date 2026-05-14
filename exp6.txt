@@ -1,20 +1,43 @@
-package javapraccode; 
-import java.io.*; 
-import java.net.*; 
- 
-public class exp6 { 
- 
-    public static void main(String[] args) { 
- 
-        try { 
- 
-            InetAddress ip = InetAddress.getByName("localhost"); 
- 
-            System.out.println("Host Name: " + ip.getHostName()); 
-            System.out.println("IP Address: " + ip.getHostAddress()); 
- 
-        } catch(Exception e) { 
-            System.out.println(e); 
-        } 
-    } 
+import java.net.*;
+
+public class Exp6_InetAddress {
+
+    public static void main(String[] args) throws UnknownHostException {
+
+        System.out.println("Details of Machine getLocalHost(): ");
+
+        InetAddress address = InetAddress.getLocalHost();
+
+        System.out.println(address);
+
+        System.out.println();
+
+        System.out.println("Details of Machine getByName(): ");
+
+        address = InetAddress.getByName("localhost");
+
+        System.out.println(address);
+
+        System.out.println();
+
+        System.out.println("Details of 'www.google.com' getByName(): ");
+
+        InetAddress sw1[] = InetAddress.getAllByName("www.google.com");
+
+        for(int i = 0; i < sw1.length; i++) {
+
+            System.out.println(sw1[i]);
+        }
+
+        System.out.println();
+
+        System.out.println("Details of 'www.sinhgad.com' getByName(): ");
+
+        InetAddress sw2[] = InetAddress.getAllByName("www.sinhgad.com");
+
+        for(int i = 0; i < sw2.length; i++) {
+
+            System.out.println(sw2[i]);
+        }
+    }
 }

@@ -1,61 +1,75 @@
-package javapraccode; 
-import java.awt.*; 
-import java.awt.event.*; 
-public class exp2 extends Frame implements MouseListener 
-{ 
-    String str; 
-    Frame f; 
-    TextField tf; 
-    exp2() 
-    { 
-        f = new Frame("Mouse Action"); 
-        f.setSize(600, 300); 
-        f.setLayout(new FlowLayout()); 
-        tf = new TextField("Mouse Event"); 
-        tf.setSize(100, 50); 
-        f.add(tf); 
-        f.addMouseListener(this); 
-        f.setVisible(true); 
-        f.addWindowListener(new WindowAdapter() 
-        { 
-            public void windowClosing(WindowEvent e) 
-            { 
-                f.dispose(); 
-            } 
-        }); 
-    } 
-    @Override 
-    public void mouseClicked(MouseEvent arg0) 
-    { 
-        str = "Mouse Clicked"; 
-        tf.setText(str); 
-    } 
-    @Override 
-    public void mouseEntered(MouseEvent arg0) 
-    { 
-        str = "Mouse Entered"; 
-        tf.setText(str); 
-    } 
-    @Override 
-    public void mouseExited(MouseEvent arg0) 
-    { 
-        str = "Mouse Exited"; 
-        tf.setText(str); 
-    } 
-    @Override 
-    public void mousePressed(MouseEvent arg0) 
-    { 
-        str = "Mouse Button Pressed"; 
-        tf.setText(str); 
-    } 
- 
-    @Override 
-    public void mouseReleased(MouseEvent arg0) 
-    { 
-        str = "Mouse Button Released"; 
-        tf.setText(str); 
-    } 
-    public static void main(String[] args) 
-    { 
-        exp2 obj = new exp2(); 
-    }}
+package com.Shubham;
+
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Frame;
+import java.awt.TextField;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+
+public class Mouse extends Frame implements MouseListener {
+	String str;
+	TextField tf;
+	Mouse(){
+		setSize(500,600);
+		setTitle("Mouse Entered...");
+		setLayout(new FlowLayout());
+		tf=new TextField("Mouse Events");
+		tf.setPreferredSize(new Dimension(200, 30));
+		add(tf);
+		addMouseListener(this);
+		setVisible(true);
+//		addWindowListener(new WindowAdapter(){
+//			public void windowClosing(WindowEvent e) {
+//				dispose();
+//			}
+//			
+//		});
+		
+	}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		str="MouseClicked";
+		tf.setText(str);
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void mousePressed(MouseEvent e) {
+		str="Mouse pressed";
+		tf.setText(str);
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		str="Mousereleased";
+		tf.setText(str);
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void mouseEntered(MouseEvent e) {
+		str="Mouse enterd";
+		tf.setText(str);
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void mouseExited(MouseEvent e) {
+		str="Mouse Exit";
+		tf.setText(str);
+		// TODO Auto-generated method stub
+		
+	}
+	public static void main(String arg[]) {
+		new Mouse();
+	}
+	
+
+}

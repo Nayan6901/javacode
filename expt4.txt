@@ -88,17 +88,16 @@ public class InsertData {
 //db command
 
 
-create database db2;
+create database students;
 
-use db2;
+use students;
 
 create table student(
     id int,
     name varchar(20),
-    email varchar(50),
-    mobile bigint
+    age int,
+    grade varchar(10)
 );
-
 
 
 

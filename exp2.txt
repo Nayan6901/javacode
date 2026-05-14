@@ -10,7 +10,8 @@ import java.awt.event.MouseListener;
 public class Mouse extends Frame implements MouseListener {
 	String str;
 	TextField tf;
-	Mouse(){
+	
+    Mouse(){
 		setSize(500,600);
 		setTitle("Mouse Entered...");
 		setLayout(new FlowLayout());
@@ -19,12 +20,7 @@ public class Mouse extends Frame implements MouseListener {
 		add(tf);
 		addMouseListener(this);
 		setVisible(true);
-//		addWindowListener(new WindowAdapter(){
-//			public void windowClosing(WindowEvent e) {
-//				dispose();
-//			}
-//			
-//		});
+
 		
 	}
 

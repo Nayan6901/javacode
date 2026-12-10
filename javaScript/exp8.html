@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Homepage</title>
+</head>
+<body>
+    <h1>Welcome to My Website</h1>
+    <p>This is my home page.</p>
+    <h2>Move the mouse over the button</h2>
+    <button type="button" onmouseover="changeColor()">Mouse Over Me</button>
+    <h2>Focus the text box</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <script>
+        function changeColor() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+
+        function focusColor() {
+            document.body.style.backgroundColor = "lightgreen";
+        }
+
+        document.getElementById("nameInput").addEventListener("focus", focusColor);
+    </script>
+</body>
+</html>

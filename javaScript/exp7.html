@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects in an Array</title>
+</head>
+<body>
+    <h1>Create Objects and Store Them in an Array</h1>
+    <label>Field name: <input type="text" id="fname"></label>
+    <label>Field value: <input type="text" id="fvalue"></label>
+    <button type="button" onclick="addObject()">Add Object</button>
+    <button type="button" onclick="checkArray()">Check Array</button>
+    <p id="result" aria-live="polite"></p>
+    <script>
+        let objects = [];
+
+        function addObject() {
+            let name = document.getElementById("fname").value;
+            let value = document.getElementById("fvalue").value;
+            let object = {};
+            object[name] = value;
+            objects.push(object);
+            document.getElementById("result").textContent =
+                "Array after adding object: " + JSON.stringify(objects);
+        }
+
+        function checkArray() {
+            document.getElementById("result").textContent =
+                "Is variable an array? " + Array.isArray(objects);
+        }
+    </script>
+</body>
+</html>

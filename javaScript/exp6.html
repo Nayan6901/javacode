@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+</head>
+<body>
+    <h1>Array Operations</h1>
+    <label>Comma-separated values: <input type="text" id="arr" placeholder="Apple,Mango,Banana"></label>
+    <button type="button" onclick="createArray()">Create Array</button>
+    <p>
+        <label>Element: <input type="text" id="val"></label>
+        <button type="button" onclick="removeItem()">Remove</button>
+        <button type="button" onclick="searchArray()">Search</button>
+        <button type="button" onclick="emptyArray()">Empty Array</button>
+    </p>
+    <p id="result" aria-live="polite"></p>
+    <script>
+        let items = [];
+
+        function createArray() {
+            items = document.getElementById("arr").value.split(",");
+            document.getElementById("result").textContent = items.join(", ");
+        }
+
+        function removeItem() {
+            let value = document.getElementById("val").value;
+            let index = items.indexOf(value);
+            if (index !== -1) {
+                items.splice(index, 1);
+                document.getElementById("result").textContent = items.join(", ");
+            } else {
+                document.getElementById("result").textContent = "Element Not Found!";
+            }
+        }
+
+        function searchArray() {
+            let value = document.getElementById("val").value;
+            document.getElementById("result").textContent =
+                items.includes(value) ? "Element Found!" : "Element Not Found!";
+        }
+
+        function emptyArray() {
+            items = [];
+            document.getElementById("result").textContent = "Array is Empty";
+        }
+    </script>
+</body>
+</html>

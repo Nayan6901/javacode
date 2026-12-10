@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+</head>
+<body>
+    <h1>Countdown Timer</h1>
+    <label>Expiry date and time: <input type="datetime-local" id="expiry"></label>
+    <button type="button" onclick="startTimer()">Start Countdown</button>
+    <h2>Current Time</h2>
+    <p id="current" aria-live="polite"></p>
+    <h2>Remaining Time</h2>
+    <p id="remaining" aria-live="polite"></p>
+    <script>
+        let timer;
+
+        function startTimer() {
+            let expiry = new Date(document.getElementById("expiry").value).getTime();
+            if (isNaN(expiry) || expiry <= new Date().getTime()) {
+                document.getElementById("remaining").textContent = "Select a future date and time.";
+                return;
+            }
+            clearInterval(timer);
+            timer = setInterval(function () {
+                let now = new Date().getTime();
+                let distance = expiry - now;
+                document.getElementById("current").textContent = new Date().toLocaleString();
+                if (distance <= 0) {
+                    clearInterval(timer);
+                    document.getElementById("remaining").textContent = "Time Expired!";
+                    return;
+                }
+                let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                document.getElementById("remaining").textContent =
+                    days + " Days " + hours + " Hours " + minutes + " Minutes " + seconds + " Seconds";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

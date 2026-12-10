@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Two Strings</title>
+</head>
+<body>
+    <h1>Compare Two Strings</h1>
+    <label>First string: <input type="text" id="str1"></label>
+    <label>Second string: <input type="text" id="str2"></label>
+    <button type="button" onclick="compare()">Compare</button>
+    <pre id="result" aria-live="polite"></pre>
+    <script>
+        function compare() {
+            let first = document.getElementById("str1").value;
+            let second = document.getElementById("str2").value;
+            let output = "";
+            output += "Using ==: " + (first == second ? "Strings are Equal" : "Strings are Not Equal") + "\n";
+            output += "Using ===: " + (first === second ? "Strings are Equal" : "Strings are Not Equal") + "\n";
+            output += "Using localeCompare(): " +
+                (first.localeCompare(second) === 0 ? "Strings are Equal" : "Strings are Not Equal") + "\n";
+            output += "Ignoring Case: " +
+                (first.toLowerCase() === second.toLowerCase() ? "Strings are Equal" : "Strings are Not Equal");
+            document.getElementById("result").textContent = output;
+        }
+    </script>
+</body>
+</html>

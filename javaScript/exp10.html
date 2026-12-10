@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window and Document Objects</title>
+</head>
+<body>
+    <h1>Window and Document Objects</h1>
+    <p id="demo">Welcome to JavaScript!</p>
+    <button type="button" onclick="showWindow()">Window Object</button>
+    <button type="button" onclick="showDocument()">Document Object</button>
+    <button type="button" onclick="changeContent()">Change Content</button>
+    <pre id="result" aria-live="polite"></pre>
+    <script>
+        function showWindow() {
+            alert("Window Width: " + window.innerWidth + "\nWindow Height: " + window.innerHeight);
+            alert("Current URL: " + window.location.href);
+        }
+
+        function showDocument() {
+            alert("Document Title: " + document.title);
+            alert("Document URL: " + document.URL);
+            alert("Last Modified: " + document.lastModified);
+        }
+
+        function changeContent() {
+            document.getElementById("demo").textContent = "Content changed using Document Object!";
+            document.body.style.backgroundColor = "lightblue";
+        }
+    </script>
+</body>
+</html>

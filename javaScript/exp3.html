@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Operations</title>
+</head>
+<body>
+    <h1>String Operations</h1>
+    <label>Enter a string: <input type="text" id="str"></label>
+    <p>
+        <label>Text to replace: <input type="text" id="oldText"></label>
+        <label>Replace with: <input type="text" id="newText"></label>
+    </p>
+    <button type="button" onclick="reverseString()">Reverse String</button>
+    <button type="button" onclick="replaceText()">Replace Text</button>
+    <button type="button" onclick="checkPalindrome()">Check Palindrome</button>
+    <p id="result" aria-live="polite"></p>
+    <script>
+        function reverseString() {
+            let value = document.getElementById("str").value;
+            document.getElementById("result").textContent =
+                "Reverse String = " + value.split("").reverse().join("");
+        }
+
+        function replaceText() {
+            let value = document.getElementById("str").value;
+            let oldText = document.getElementById("oldText").value;
+            let newText = document.getElementById("newText").value;
+            document.getElementById("result").textContent =
+                "After Replacement = " + value.split(oldText).join(newText);
+        }
+
+        function checkPalindrome() {
+            let value = document.getElementById("str").value;
+            let reversed = value.split("").reverse().join("");
+            if (value.toLowerCase() === reversed.toLowerCase()) {
+                document.getElementById("result").textContent = "String is Palindrome";
+            } else {
+                document.getElementById("result").textContent = "String is Not Palindrome";
+            }
+        }
+    </script>
+</body>
+</html>

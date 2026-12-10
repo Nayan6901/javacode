@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Calculator</title>
+</head>
+<body>
+    <h1>Area Calculator</h1>
+    <section>
+        <h2>Area of Triangle</h2>
+        <label>Base: <input type="number" id="base" step="any"></label>
+        <label>Height: <input type="number" id="height" step="any"></label>
+        <button type="button" onclick="triangle()">Calculate</button>
+        <p id="result1" aria-live="polite"></p>
+    </section>
+    <section>
+        <h2>Area of Rectangle</h2>
+        <label>Length: <input type="number" id="length" step="any"></label>
+        <label>Width: <input type="number" id="width" step="any"></label>
+        <button type="button" onclick="rectangle()">Calculate</button>
+        <p id="result2" aria-live="polite"></p>
+    </section>
+    <section>
+        <h2>Area of Circle</h2>
+        <label>Radius: <input type="number" id="radius" step="any"></label>
+        <button type="button" onclick="circle()">Calculate</button>
+        <p id="result3" aria-live="polite"></p>
+    </section>
+    <script>
+        function triangle() {
+            let base = Number(document.getElementById("base").value);
+            let height = Number(document.getElementById("height").value);
+            document.getElementById("result1").textContent = "Area of Triangle = " + (0.5 * base * height);
+        }
+
+        function rectangle() {
+            let length = Number(document.getElementById("length").value);
+            let width = Number(document.getElementById("width").value);
+            document.getElementById("result2").textContent = "Area of Rectangle = " + (length * width);
+        }
+
+        function circle() {
+            let radius = Number(document.getElementById("radius").value);
+            document.getElementById("result3").textContent = "Area of Circle = " + (Math.PI * radius * radius);
+        }
+    </script>
+</body>
+</html>

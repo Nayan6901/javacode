@@ -113,3 +113,70 @@ begin
         end if;
     end process;
 end Behavioral;
+
+-- Test bench code
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity LCD_Interface_tb is
+end LCD_Interface_tb;
+
+architecture Test of LCD_Interface_tb is
+    signal clk   : STD_LOGIC := '0';
+    signal reset : STD_LOGIC := '1';
+    signal RS    : STD_LOGIC;
+    signal EN    : STD_LOGIC;
+    signal data  : STD_LOGIC_VECTOR(7 downto 0);
+begin
+    clk <= not clk after 5 ns;
+
+    uut: entity work.LCD_Interface
+        generic map (CLK_HZ => 1_000_000)
+        port map (clk => clk, reset => reset, RS => RS, EN => EN, data => data);
+
+    stimulus: process
+        variable expected_data : STD_LOGIC_VECTOR(7 downto 0);
+        variable expected_rs   : STD_LOGIC;
+    begin
+        wait until rising_edge(clk);
+        wait until falling_edge(clk);
+        reset <= '0';
+
+        for i in 0 to 11 loop
+            case i is
+                when 0  => expected_data := "00111000";
+                when 1  => expected_data := "00001100";
+                when 2  => expected_data := "00000001";
+                when 3  => expected_data := "10000100";
+                when 4  => expected_data := "01010111";
+                when 5  => expected_data := "01000101";
+                when 6  => expected_data := "01001100";
+                when 7  => expected_data := "00101101";
+                when 8  => expected_data := "01000011";
+                when 9  => expected_data := "01001111";
+                when 10 => expected_data := "01001101";
+                when others => expected_data := "01000101";
+            end case;
+
+            if i < 4 then
+                expected_rs := '0';
+            else
+                expected_rs := '1';
+            end if;
+
+            wait until EN = '1';
+            wait for 1 ns;
+            assert data = expected_data and RS = expected_rs
+                report "LCD sent an unexpected data byte or RS value"
+                severity failure;
+            wait until EN = '0';
+        end loop;
+
+        wait for 1 ns;
+        assert EN = '0'
+            report "LCD enable should be low after the final byte"
+            severity failure;
+        report "LCD interface test bench passed" severity note;
+        wait;
+    end process;
+end Test;

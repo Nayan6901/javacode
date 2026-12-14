@@ -1,50 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Array Operations</title>
-</head>
-<body>
-    <h1>Array Operations</h1>
-    <label>Comma-separated values: <input type="text" id="arr" placeholder="Apple,Mango,Banana"></label>
-    <button type="button" onclick="createArray()">Create Array</button>
-    <p>
-        <label>Element: <input type="text" id="val"></label>
-        <button type="button" onclick="removeItem()">Remove</button>
-        <button type="button" onclick="searchArray()">Search</button>
-        <button type="button" onclick="emptyArray()">Empty Array</button>
-    </p>
-    <p id="result" aria-live="polite"></p>
+<!doctype html>
+<html>
+  <body>
+    <h2>Array Operations</h2>
+
+    <input id="arr" placeholder="Enter Apple,Mango,Banana" />
+    <button onclick="create()">Create Array</button>
+
+    <br /><br />
+
+    <input id="val" placeholder="Enter element" />
+    <button onclick="remove()">Remove</button>
+    <button onclick="search()">Search</button>
+    <button onclick="empty()">Empty Array</button>
+
+    <p id="result"></p>
+
     <script>
-        let items = [];
+      let a = [];
 
-        function createArray() {
-            items = document.getElementById("arr").value.split(",");
-            document.getElementById("result").textContent = items.join(", ");
-        }
+      function create() {
+        a = document.getElementById("arr").value.split(",");
+        document.getElementById("result").innerHTML = a;
+      }
 
-        function removeItem() {
-            let value = document.getElementById("val").value;
-            let index = items.indexOf(value);
-            if (index !== -1) {
-                items.splice(index, 1);
-                document.getElementById("result").textContent = items.join(", ");
-            } else {
-                document.getElementById("result").textContent = "Element Not Found!";
-            }
-        }
+      function remove() {
+        let x = document.getElementById("val").value;
+        let i = a.indexOf(x);
 
-        function searchArray() {
-            let value = document.getElementById("val").value;
-            document.getElementById("result").textContent =
-                items.includes(value) ? "Element Found!" : "Element Not Found!";
-        }
+        if (i != -1) a.splice(i, 1);
+        else alert("Element Not Found!");
 
-        function emptyArray() {
-            items = [];
-            document.getElementById("result").textContent = "Array is Empty";
-        }
+        document.getElementById("result").innerHTML = a;
+      }
+
+      function search() {
+        let x = document.getElementById("val").value;
+
+        if (a.includes(x)) alert("Element Found!");
+        else alert("Element Not Found!");
+      }
+
+      function empty() {
+        a = [];
+        document.getElementById("result").innerHTML = "Array is Empty";
+      }
     </script>
-</body>
+  </body>
 </html>

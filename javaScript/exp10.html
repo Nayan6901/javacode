@@ -1,33 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Window and Document Objects</title>
-</head>
-<body>
-    <h1>Window and Document Objects</h1>
+<!doctype html>
+<html>
+  <head>
+    <title>Window and Document</title>
+  </head>
+  <body>
+    <h2>Window and Document Objects</h2>
+
     <p id="demo">Welcome to JavaScript!</p>
-    <button type="button" onclick="showWindow()">Window Object</button>
-    <button type="button" onclick="showDocument()">Document Object</button>
-    <button type="button" onclick="changeContent()">Change Content</button>
-    <pre id="result" aria-live="polite"></pre>
+
+    <button onclick="windowObj()">Window Object</button>
+
+    <button onclick="documentObj()">Document Object</button>
+
+    <button onclick="change()">Change Content</button>
+
     <script>
-        function showWindow() {
-            alert("Window Width: " + window.innerWidth + "\nWindow Height: " + window.innerHeight);
-            alert("Current URL: " + window.location.href);
-        }
+      function windowObj() {
+        alert("Width: " + window.innerWidth);
+        alert("Height: " + window.innerHeight);
+        alert("URL: " + window.location.href);
+      }
 
-        function showDocument() {
-            alert("Document Title: " + document.title);
-            alert("Document URL: " + document.URL);
-            alert("Last Modified: " + document.lastModified);
-        }
+      function documentObj() {
+        alert("Title: " + document.title);
+        alert("URL: " + document.URL);
+        alert("Last Modified: " + document.lastModified);
+      }
 
-        function changeContent() {
-            document.getElementById("demo").textContent = "Content changed using Document Object!";
-            document.body.style.backgroundColor = "lightblue";
-        }
+      function change() {
+        document.getElementById("demo").innerHTML = "Content Changed!";
+
+        document.body.style.backgroundColor = "lightblue";
+      }
     </script>
-</body>
+  </body>
 </html>

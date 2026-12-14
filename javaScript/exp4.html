@@ -1,29 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html>
+  <head>
     <title>Compare Two Strings</title>
-</head>
-<body>
-    <h1>Compare Two Strings</h1>
-    <label>First string: <input type="text" id="str1"></label>
-    <label>Second string: <input type="text" id="str2"></label>
-    <button type="button" onclick="compare()">Compare</button>
-    <pre id="result" aria-live="polite"></pre>
+  </head>
+  <body>
+    <h2>Compare Two Strings</h2>
+
+    Enter First String:
+    <input type="text" id="str1" />
+    <br /><br />
+
+    Enter Second String:
+    <input type="text" id="str2" />
+    <br /><br />
+
+    <button onclick="compare()">Compare Strings</button>
+
+    <p id="result"></p>
+
     <script>
-        function compare() {
-            let first = document.getElementById("str1").value;
-            let second = document.getElementById("str2").value;
-            let output = "";
-            output += "Using ==: " + (first == second ? "Strings are Equal" : "Strings are Not Equal") + "\n";
-            output += "Using ===: " + (first === second ? "Strings are Equal" : "Strings are Not Equal") + "\n";
-            output += "Using localeCompare(): " +
-                (first.localeCompare(second) === 0 ? "Strings are Equal" : "Strings are Not Equal") + "\n";
-            output += "Ignoring Case: " +
-                (first.toLowerCase() === second.toLowerCase() ? "Strings are Equal" : "Strings are Not Equal");
-            document.getElementById("result").textContent = output;
+      function compare() {
+        let s1 = document.getElementById("str1").value;
+        let s2 = document.getElementById("str2").value;
+
+        let output = "";
+
+        // Method 1: Using ==
+        if (s1 == s2) {
+          output += "Using == : Strings are Equal<br>";
+        } else {
+          output += "Using == : Strings are Not Equal<br>";
         }
+
+        // Method 2: Using ===
+        if (s1 === s2) {
+          output += "Using === : Strings are Equal<br>";
+        } else {
+          output += "Using === : Strings are Not Equal<br>";
+        }
+
+        // Method 3: Using localeCompare()
+        if (s1.localeCompare(s2) == 0) {
+          output += "Using localeCompare() : Strings are Equal<br>";
+        } else {
+          output += "Using localeCompare() : Strings are Not Equal<br>";
+        }
+
+        // Method 4: Using toLowerCase()
+        if (s1.toLowerCase() == s2.toLowerCase()) {
+          output += "Ignoring Case : Strings are Equal";
+        } else {
+          output += "Ignoring Case : Strings are Not Equal";
+        }
+
+        document.getElementById("result").innerHTML = output;
+      }
     </script>
-</body>
+  </body>
 </html>

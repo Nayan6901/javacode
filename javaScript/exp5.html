@@ -1,45 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html>
+  <head>
     <title>Countdown Timer</title>
-</head>
-<body>
-    <h1>Countdown Timer</h1>
-    <label>Expiry date and time: <input type="datetime-local" id="expiry"></label>
-    <button type="button" onclick="startTimer()">Start Countdown</button>
-    <h2>Current Time</h2>
-    <p id="current" aria-live="polite"></p>
-    <h2>Remaining Time</h2>
-    <p id="remaining" aria-live="polite"></p>
-    <script>
-        let timer;
+  </head>
+  <body>
+    <h2>Countdown Timer</h2>
 
-        function startTimer() {
-            let expiry = new Date(document.getElementById("expiry").value).getTime();
-            if (isNaN(expiry) || expiry <= new Date().getTime()) {
-                document.getElementById("remaining").textContent = "Select a future date and time.";
-                return;
-            }
+    Enter Expiry Date:
+    <input type="datetime-local" id="date" />
+    <br /><br />
+
+    <button onclick="startTimer()">Start Timer</button>
+
+    <p id="current"></p>
+    <p id="result"></p>
+
+    <script>
+      function startTimer() {
+        let expiry = new Date(document.getElementById("date").value).getTime();
+
+        let timer = setInterval(function () {
+          let now = new Date().getTime();
+
+          let time = expiry - now;
+
+          document.getElementById("current").innerHTML =
+            "Current Time: " + new Date().toLocaleString();
+
+          if (time <= 0) {
             clearInterval(timer);
-            timer = setInterval(function () {
-                let now = new Date().getTime();
-                let distance = expiry - now;
-                document.getElementById("current").textContent = new Date().toLocaleString();
-                if (distance <= 0) {
-                    clearInterval(timer);
-                    document.getElementById("remaining").textContent = "Time Expired!";
-                    return;
-                }
-                let days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                let seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                document.getElementById("remaining").textContent =
-                    days + " Days " + hours + " Hours " + minutes + " Minutes " + seconds + " Seconds";
-            }, 1000);
-        }
+            document.getElementById("result").innerHTML = "Time Expired!";
+          } else {
+            let seconds = Math.floor(time / 1000);
+            let minutes = Math.floor(seconds / 60);
+            let hours = Math.floor(minutes / 60);
+            let days = Math.floor(hours / 24);
+
+            document.getElementById("result").innerHTML =
+              days +
+              " Days " +
+              (hours % 24) +
+              " Hours " +
+              (minutes % 60) +
+              " Minutes " +
+              (seconds % 60) +
+              " Seconds";
+          }
+        }, 1000);
+      }
     </script>
-</body>
+  </body>
 </html>

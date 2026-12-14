@@ -1,96 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
-</head>
-<body>
-    <h1>Simple Calculator</h1>
-    <label>Display: <input type="text" id="display" inputmode="decimal"></label>
-    <p id="calculatorStatus" aria-live="polite"></p>
-    <div>
-        <button type="button" onclick="addValue('7')">7</button>
-        <button type="button" onclick="addValue('8')">8</button>
-        <button type="button" onclick="addValue('9')">9</button>
-        <button type="button" onclick="setOperator('/')">/</button>
-    </div>
-    <div>
-        <button type="button" onclick="addValue('4')">4</button>
-        <button type="button" onclick="addValue('5')">5</button>
-        <button type="button" onclick="addValue('6')">6</button>
-        <button type="button" onclick="setOperator('*')">*</button>
-    </div>
-    <div>
-        <button type="button" onclick="addValue('1')">1</button>
-        <button type="button" onclick="addValue('2')">2</button>
-        <button type="button" onclick="addValue('3')">3</button>
-        <button type="button" onclick="setOperator('-')">-</button>
-    </div>
-    <div>
-        <button type="button" onclick="addValue('0')">0</button>
-        <button type="button" onclick="clearDisplay()">C</button>
-        <button type="button" onclick="square()">x²</button>
-        <button type="button" onclick="setOperator('+')">+</button>
-    </div>
-    <button type="button" onclick="calculate()">=</button>
+<!doctype html>
+<html>
+  <body>
+    <h2>Simple Calculator</h2>
+
+    Number 1:
+    <input type="number" id="n1" /><br /><br />
+
+    Number 2:
+    <input type="number" id="n2" /><br /><br />
+
+    <button onclick="calculate('+')">Addition</button>
+    <button onclick="calculate('-')">Subtraction</button>
+    <button onclick="calculate('*')">Multiplication</button>
+    <button onclick="calculate('/')">Division</button>
+    <button onclick="square()">Square of Number 1</button>
+
+    <h3 id="result"></h3>
+
     <script>
-        let firstNumber;
-        let operator;
+      function calculate(op) {
+        let a = Number(document.getElementById("n1").value);
+        let b = Number(document.getElementById("n2").value);
+        let r;
 
-        function addValue(value) {
-            document.getElementById("display").value += value;
+        if (op == "+") r = a + b;
+        else if (op == "-") r = a - b;
+        else if (op == "*") r = a * b;
+        else if (op == "/") {
+          if (b == 0) {
+            document.getElementById("result").innerHTML =
+              "Cannot divide by zero";
+            return;
+          }
+          r = a / b;
         }
 
-        function clearDisplay() {
-            document.getElementById("display").value = "";
-            firstNumber = undefined;
-            operator = undefined;
-            document.getElementById("calculatorStatus").textContent = "";
-        }
+        document.getElementById("result").innerHTML = "Result = " + r;
+      }
 
-        function setOperator(value) {
-            let display = document.getElementById("display").value;
-            if (display === "" || isNaN(display)) {
-                document.getElementById("calculatorStatus").textContent = "Enter a number first.";
-                return;
-            }
-            firstNumber = Number(display);
-            operator = value;
-            document.getElementById("display").value = "";
-        }
-
-        function calculate() {
-            let display = document.getElementById("display");
-            let secondNumber = Number(display.value);
-            if (display.value === "" || isNaN(secondNumber)) {
-                document.getElementById("calculatorStatus").textContent = "Enter a valid number.";
-                return;
-            }
-            if (operator === undefined) {
-                document.getElementById("calculatorStatus").textContent = "Select an operator first.";
-                return;
-            }
-            if (operator === "/" && secondNumber === 0) {
-                document.getElementById("calculatorStatus").textContent = "Cannot divide by zero.";
-                return;
-            }
-            if (operator === "+") display.value = firstNumber + secondNumber;
-            if (operator === "-") display.value = firstNumber - secondNumber;
-            if (operator === "*") display.value = firstNumber * secondNumber;
-            if (operator === "/") display.value = firstNumber / secondNumber;
-            document.getElementById("calculatorStatus").textContent = "";
-        }
-
-        function square() {
-            let display = document.getElementById("display");
-            if (display.value === "" || isNaN(display.value)) {
-                document.getElementById("calculatorStatus").textContent = "Enter a valid number.";
-                return;
-            }
-            let number = Number(display.value);
-            display.value = number * number;
-        }
+      function square() {
+        let a = Number(document.getElementById("n1").value);
+        document.getElementById("result").innerHTML = "Square = " + a * a;
+      }
     </script>
-</body>
+  </body>
 </html>
+explain this code step by step
